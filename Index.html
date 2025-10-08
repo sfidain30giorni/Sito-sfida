@@ -1,268 +1,95 @@
 <!doctype html>
 <html lang="it">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Code30 — Impara a programmare</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Impara a programmare - Repository</title>
   <style>
-    :root{
-      --bg1: #0f172a;
-      --bg2: #0b2545;
-      --glass: rgba(255,255,255,0.06);
-      --accent: #7c5cff;
-      --accent-2: #00d4ff;
-      --muted: #9aa6bf;
-      --card-radius: 14px;
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      margin: 0;
+      padding: 20px;
     }
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
-      color:#e6eef8;
-      background: linear-gradient(180deg,var(--bg1),var(--bg2));
-      -webkit-font-smoothing:antialiased;
-      min-height:100vh;
-      display:flex;
-      flex-direction:column;
+    h1 {
+      text-align: center;
+      color: #60a5fa;
     }
-
-    header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:1rem;
-      padding:18px 28px;
-      backdrop-filter: blur(6px);
-      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    .repo {
+      max-width: 800px;
+      margin: 20px auto;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
     }
-    .brand{
-      display:flex;
-      gap:12px;
-      align-items:center;
+    .folder {
+      margin-top: 15px;
     }
-    .logo {
-      width:44px; height:44px; border-radius:10px;
-      background:linear-gradient(135deg,var(--accent),var(--accent-2));
-      display:grid; place-items:center; font-weight:700; color:#042;
-      box-shadow:0 6px 18px rgba(124,92,255,0.18);
+    .folder h2 {
+      font-size: 18px;
+      color: #93c5fd;
+      cursor: pointer;
     }
-    nav a{
-      color:var(--muted); text-decoration:none; margin-left:14px; font-weight:600;
+    .files {
+      margin-left: 20px;
+      display: none;
     }
-    main{width:100%; max-width:1100px; margin:28px auto; padding:0 20px; flex:1;}
-
-    .hero{
-      display:grid;
-      grid-template-columns: 1fr;
-      gap:18px;
-      align-items:center;
+    .files a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 4px 0;
     }
-    .hero-card{
-      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
-      border-radius: var(--card-radius);
-      padding:28px;
-      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
-      overflow:hidden;
+    .files a:hover {
+      color: #60a5fa;
     }
-    h1{margin:0 0 8px 0; font-size:28px; color: #f7fbff;}
-    p.lead{margin:0; color:var(--muted); line-height:1.4;}
-
-    .cta-row{display:flex; gap:12px; margin-top:14px;}
-    .btn{
-      background:linear-gradient(90deg,var(--accent),var(--accent-2));
-      color:#001; border:0; padding:10px 14px; border-radius:10px; font-weight:700; cursor:pointer;
-      box-shadow:0 8px 24px rgba(12,24,55,0.4);
-    }
-    .ghost{background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted);}
-
-    /* Playground */
-    .playground{
-      margin-top:22px;
-      display:grid;
-      grid-template-columns: 1fr 420px;
-      gap:18px;
-    }
-    .card{
-      background:var(--glass);
-      border-radius:12px;
-      padding:14px;
-      overflow:hidden;
-    }
-    textarea#editor{
-      width:100%; height:320px; resize:vertical; border-radius:8px; border:0; padding:12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
-      background:linear-gradient(180deg, rgba(10,12,20,0.3), rgba(10,12,20,0.2));
-      color:#e9f0ff; font-size:13px;
-    }
-    .controls{display:flex; gap:8px; margin-top:10px; align-items:center;}
-    iframe#preview{
-      width:100%; height:360px; border-radius:8px; border:0; background:#fff;
-      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04);
-    }
-
-    .lesson-preview{margin-top:18px; display:flex; gap:12px; flex-direction:column;}
-    .lesson-preview ul{margin:8px 0 0 18px; color:var(--muted);}
-    footer{padding:22px 28px; color:var(--muted); font-size:13px; text-align:center;}
-    
-    /* Responsive */
-    @media (max-width:980px){
-      .playground{grid-template-columns: 1fr;}
-      iframe#preview{height:280px}
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      margin-top: 20px;
+      border-radius: 10px;
+      background: white;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="logo">30</div>
-      <div>
-        <div style="font-weight:700">Code30</div>
-        <div style="font-size:12px;color:var(--muted)">30 giorni — impara con progetti</div>
+  <h1>Repository: Impara a programmare</h1>
+
+  <div class="repo">
+    <div class="folder">
+      <h2 onclick="toggle('lez1')">📁 Lezione 1 - Introduzione a HTML</h2>
+      <div id="lez1" class="files">
+        <a href="lezione1/index.html" target="preview">index.html</a>
       </div>
     </div>
-    <nav aria-label="menu">
-      <a href="#lessons">Lezioni</a>
-      <a href="#playground">Playground</a>
-      <a href="#projects">Progetti</a>
-    </nav>
-    <div>
-      <button id="themeBtn" class="ghost" title="Cambia tema">🌙</button>
+
+    <div class="folder">
+      <h2 onclick="toggle('lez2')">📁 Lezione 2 - Inserire immagini</h2>
+      <div id="lez2" class="files">
+        <a href="lezione2/index.html" target="preview">index.html</a>
+        <a href="lezione2/immagini/" target="_blank">/immagini</a>
+      </div>
     </div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-card">
-        <h1>Impara a programmare — passo dopo passo</h1>
-        <p class="lead">Un percorso pratico: lezioni, esercizi e un playground live per provare subito i tuoi frammenti di codice.</p>
-        <div class="cta-row">
-          <button class="btn" id="startNow">Inizia dal Passo 1</button>
-          <button class="ghost">Scopri il programma</button>
-        </div>
+    <div class="folder">
+      <h2 onclick="toggle('lez3')">📁 Lezione 3 - Aggiungere audio</h2>
+      <div id="lez3" class="files">
+        <a href="lezione3/index.html" target="preview">index.html</a>
+        <a href="lezione3/audio/" target="_blank">/audio</a>
       </div>
+    </div>
+  </div>
 
-      <div class="playground" id="playground">
-        <div class="card">
-          <strong>Playground rapido</strong>
-          <div style="margin-top:8px; color:var(--muted)">Scrivi HTML/CSS/JS e premi <strong>Esegui</strong>.</div>
-          <textarea id="editor" aria-label="Editor">
-<!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <style>
-      body{font-family:system-ui; padding:20px; background:#f6f8ff; color:#062a5a}
-      h1{color:#0b3d91}
-    </style>
-  </head>
-  <body>
-    <h1>Ciao!</h1>
-    <p>Questo è il tuo primo snippet: modifica e premi Esegui.</p>
-    <script>
-      console.log('Benvenuto nel playground!');
-    </script>
-  </body>
-</html>
-          </textarea>
-
-          <div class="controls">
-            <button id="run" class="btn">Esegui</button>
-            <button id="reset" class="ghost">Reset</button>
-            <div style="margin-left:auto;color:var(--muted);font-size:13px">Sandboxed iframe</div>
-          </div>
-        </div>
-
-        <div class="card" style="display:flex;flex-direction:column;gap:10px">
-          <strong>Anteprima</strong>
-          <iframe id="preview" sandbox="allow-scripts"></iframe>
-
-          <div style="font-size:13px;color:var(--muted)">
-            <b>Lezione 1 (anteprima):</b>
-            <ul>
-              <li>Che cos'è HTML / struttura di una pagina</li>
-              <li>CSS: colori, layout semplici</li>
-              <li>JS: console, manipolazione base</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="lesson-preview card">
-        <strong>Programma veloce (30 giorni)</strong>
-        <ul>
-          <li>Settimana 1 — Fondamenti (HTML & CSS)</li>
-          <li>Settimana 2 — JavaScript base e DOM</li>
-          <li>Settimana 3 — Progetti (to-do, gallery, gioco semplice)</li>
-          <li>Settimana 4 — Pubblica e condividi (deploy + Instagram)</li>
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    Creato con ♥️ per la sfida 30 giorni · Idee per il sito: lezioni + playground + progetti
-  </footer>
+  <iframe name="preview" title="Anteprima file"></iframe>
 
   <script>
-    // ---------- playground ----------
-    const editor = document.getElementById('editor');
-    const preview = document.getElementById('preview');
-    const runBtn = document.getElementById('run');
-    const resetBtn = document.getElementById('reset');
-
-    function runPreview(){
-      // scrive direttamente nello srcdoc dell'iframe (sandboxed)
-      preview.srcdoc = editor.value;
+    function toggle(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === "block" ? "none" : "block";
     }
-    runBtn.addEventListener('click', runPreview);
-
-    resetBtn.addEventListener('click', () => {
-      editor.value = `<!doctype html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <style>body{font-family:system-ui;padding:20px;background:#f6f8ff;color:#062a5a}h1{color:#0b3d91}</style>
-  </head>
-  <body>
-    <h1>Ciao!</h1>
-    <p>Questo è il tuo primo snippet: modifica e premi Esegui.</p>
-    <script>console.log('Benvenuto nel playground!');<\/script>
-  </body>
-</html>`;
-      runPreview();
-    });
-
-    // eseguo una prima renderizzazione
-    runPreview();
-
-    // ---------- tema semplice ----------
-    const themeBtn = document.getElementById('themeBtn');
-    let dark = true;
-    themeBtn.addEventListener('click', () => {
-      dark = !dark;
-      if(!dark){
-        document.documentElement.style.setProperty('--bg1','#f7fafc');
-        document.documentElement.style.setProperty('--bg2','#e6eef8');
-        document.documentElement.style.setProperty('--glass','rgba(8,14,30,0.04)');
-        document.body.style.color = '#062a5a';
-        themeBtn.textContent = '☀️';
-      } else {
-        document.documentElement.style.setProperty('--bg1','#0f172a');
-        document.documentElement.style.setProperty('--bg2','#0b2545');
-        document.documentElement.style.setProperty('--glass','rgba(255,255,255,0.06)');
-        document.body.style.color = '#e6eef8';
-        themeBtn.textContent = '🌙';
-      }
-    });
-
-    // ---------- piccolo effetto "typed" (hero) ----------
-    const startNow = document.getElementById('startNow');
-    startNow.addEventListener('click', () => {
-      // porta il focus al playground
-      document.getElementById('playground').scrollIntoView({behavior:'smooth'});
-    });
-
   </script>
 </body>
 </html>
