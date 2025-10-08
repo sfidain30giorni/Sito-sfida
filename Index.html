@@ -3,87 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Impara a programmare - Repository</title>
+  <title>Repository — Impara a programmare</title>
   <style>
     body {
-      font-family: system-ui, sans-serif;
-      background: #0f172a;
-      color: #e5e7eb;
+      font-family: "Poppins", system-ui, sans-serif;
       margin: 0;
+      background: linear-gradient(180deg, #0a0f2c, #1e2b55);
+      color: #e4e9f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       padding: 20px;
     }
     h1 {
+      font-size: 28px;
+      color: #7dcfff;
       text-align: center;
-      color: #60a5fa;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
     }
     .repo {
-      max-width: 800px;
-      margin: 20px auto;
-      background: rgba(255,255,255,0.05);
-      border-radius: 10px;
-      padding: 20px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      width: 90%;
+      max-width: 750px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
     }
     .folder {
-      margin-top: 15px;
+      margin: 18px 0;
+      border-left: 3px solid #7dcfff;
+      padding-left: 10px;
     }
     .folder h2 {
       font-size: 18px;
-      color: #93c5fd;
+      color: #9be3ff;
       cursor: pointer;
+      margin: 0;
     }
     .files {
-      margin-left: 20px;
+      margin-left: 14px;
+      margin-top: 8px;
       display: none;
     }
     .files a {
       display: block;
-      color: #cbd5e1;
+      color: #cdd6f4;
       text-decoration: none;
       padding: 4px 0;
+      transition: 0.2s;
     }
     .files a:hover {
-      color: #60a5fa;
+      color: #7dcfff;
+      transform: translateX(3px);
     }
     iframe {
       width: 100%;
-      height: 400px;
+      height: 380px;
       border: none;
-      margin-top: 20px;
+      margin-top: 25px;
       border-radius: 10px;
       background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    footer {
+      margin-top: auto;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 13px;
+      padding: 20px;
     }
   </style>
 </head>
 <body>
-  <h1>Repository: Impara a programmare</h1>
-
+  <h1>📘 Impara a programmare</h1>
   <div class="repo">
     <div class="folder">
-      <h2 onclick="toggle('lez1')">📁 Lezione 1 - Introduzione a HTML</h2>
+      <h2 onclick="toggle('lez1')">📁 Lezione 1 — Introduzione a HTML</h2>
       <div id="lez1" class="files">
         <a href="lezione1/index.html" target="preview">index.html</a>
       </div>
     </div>
 
     <div class="folder">
-      <h2 onclick="toggle('lez2')">📁 Lezione 2 - Inserire immagini</h2>
+      <h2 onclick="toggle('lez2')">📁 Lezione 2 — Inserire immagini</h2>
       <div id="lez2" class="files">
         <a href="lezione2/index.html" target="preview">index.html</a>
-        <a href="lezione2/immagini/" target="_blank">/immagini</a>
       </div>
     </div>
 
     <div class="folder">
-      <h2 onclick="toggle('lez3')">📁 Lezione 3 - Aggiungere audio</h2>
+      <h2 onclick="toggle('lez3')">📁 Lezione 3 — Aggiungere audio</h2>
       <div id="lez3" class="files">
         <a href="lezione3/index.html" target="preview">index.html</a>
-        <a href="lezione3/audio/" target="_blank">/audio</a>
+        <a href="lezione3/audio/" target="_blank">Cartella /audio</a>
       </div>
     </div>
   </div>
 
-  <iframe name="preview" title="Anteprima file"></iframe>
+  <iframe name="preview" title="Anteprima"></iframe>
+
+  <footer>Creato da Mattia Spensieri — Sfida 30 Giorni 🚀</footer>
 
   <script>
     function toggle(id) {
