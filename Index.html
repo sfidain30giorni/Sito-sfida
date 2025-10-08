@@ -3,113 +3,146 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Repository — Impara a programmare</title>
+  <title>Impara a programmare - Tutorial</title>
   <style>
     body {
-      font-family: "Poppins", system-ui, sans-serif;
+      font-family: "Poppins", sans-serif;
       margin: 0;
-      background: linear-gradient(180deg, #0a0f2c, #1e2b55);
-      color: #e4e9f5;
+      background: linear-gradient(180deg, #0b1120, #1e2b55);
+      color: #e2e8f0;
       min-height: 100vh;
+      padding: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px;
     }
+
     h1 {
-      font-size: 28px;
-      color: #7dcfff;
       text-align: center;
+      color: #7dd3fc;
+      font-size: 28px;
       margin-bottom: 30px;
-      letter-spacing: 1px;
     }
+
     .repo {
       width: 90%;
-      max-width: 750px;
-      background: rgba(255, 255, 255, 0.06);
+      max-width: 800px;
+      background: rgba(255,255,255,0.06);
       border-radius: 14px;
-      padding: 25px;
+      padding: 20px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.4);
     }
+
     .folder {
-      margin: 18px 0;
-      border-left: 3px solid #7dcfff;
-      padding-left: 10px;
+      margin: 12px 0;
+      border-left: 3px solid #7dd3fc;
+      padding-left: 12px;
     }
+
     .folder h2 {
-      font-size: 18px;
-      color: #9be3ff;
-      cursor: pointer;
       margin: 0;
+      cursor: pointer;
+      color: #93c5fd;
+      transition: 0.3s;
     }
-    .files {
-      margin-left: 14px;
-      margin-top: 8px;
+
+    .folder h2:hover {
+      color: #7dd3fc;
+      transform: translateX(4px);
+    }
+
+    .lesson {
       display: none;
-    }
-    .files a {
-      display: block;
-      color: #cdd6f4;
-      text-decoration: none;
-      padding: 4px 0;
-      transition: 0.2s;
-    }
-    .files a:hover {
-      color: #7dcfff;
-      transform: translateX(3px);
-    }
-    iframe {
-      width: 100%;
-      height: 380px;
-      border: none;
-      margin-top: 25px;
+      background: rgba(255,255,255,0.04);
+      margin-top: 14px;
+      padding: 16px;
       border-radius: 10px;
-      background: white;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-    }
-    footer {
-      margin-top: auto;
       text-align: center;
+    }
+
+    .lesson img {
+      max-width: 90%;
+      border-radius: 10px;
+      margin-top: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+
+    code {
+      background: rgba(0,0,0,0.3);
+      color: #93c5fd;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    footer {
+      margin-top: 40px;
       color: #94a3b8;
       font-size: 13px;
-      padding: 20px;
+      text-align: center;
     }
   </style>
 </head>
 <body>
+
   <h1>📘 Impara a programmare</h1>
+
   <div class="repo">
+
+    <!-- Lezione 1 -->
     <div class="folder">
-      <h2 onclick="toggle('lez1')">📁 Lezione 1 — Introduzione a HTML</h2>
-      <div id="lez1" class="files">
-        <a href="lezione1/index.html" target="preview">index.html</a>
+      <h2 onclick="showLesson('lez1')">📁 Lezione 1 — Introduzione a HTML</h2>
+      <div id="lez1" class="lesson">
+        <p>In questa lezione impari la struttura base di una pagina HTML.</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg" alt="Logo HTML5">
+        <p>Il tuo primo codice HTML potrebbe essere:</p>
+        <pre><code>&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;La mia prima pagina&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Ciao Mondo!&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
       </div>
     </div>
 
+    <!-- Lezione 2 -->
     <div class="folder">
-      <h2 onclick="toggle('lez2')">📁 Lezione 2 — Inserire immagini</h2>
-      <div id="lez2" class="files">
-        <a href="lezione2/index.html" target="preview">index.html</a>
+      <h2 onclick="showLesson('lez2')">📁 Lezione 2 — Inserire immagini</h2>
+      <div id="lez2" class="lesson">
+        <p>Puoi aggiungere immagini con il tag <code>&lt;img&gt;</code>.</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/JPEG_example_flower.jpg" alt="Esempio immagine">
+        <p>Esempio:</p>
+        <pre><code>&lt;img src="immagini/foto.jpg" alt="Descrizione"&gt;</code></pre>
       </div>
     </div>
 
+    <!-- Lezione 3 -->
     <div class="folder">
-      <h2 onclick="toggle('lez3')">📁 Lezione 3 — Aggiungere audio</h2>
-      <div id="lez3" class="files">
-        <a href="lezione3/index.html" target="preview">index.html</a>
-        <a href="lezione3/audio/" target="_blank">Cartella /audio</a>
+      <h2 onclick="showLesson('lez3')">📁 Lezione 3 — Aggiungere audio</h2>
+      <div id="lez3" class="lesson">
+        <p>Per aggiungere un suono, usa il tag <code>&lt;audio&gt;</code> con l’attributo <code>controls</code>.</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Audio_example_icon.svg" alt="Icona audio">
+        <pre><code>&lt;audio controls&gt;
+  &lt;source src="audio/musica.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;
+</code></pre>
       </div>
     </div>
+
   </div>
 
-  <iframe name="preview" title="Anteprima"></iframe>
-
-  <footer>Creato da Mattia Spensieri — Sfida 30 Giorni 🚀</footer>
+  <footer>Creato da Mattia Spensieri · Sfida 30 Giorni 🚀</footer>
 
   <script>
-    function toggle(id) {
-      const el = document.getElementById(id);
-      el.style.display = el.style.display === "block" ? "none" : "block";
+    function showLesson(id) {
+      // nasconde tutte
+      document.querySelectorAll(".lesson").forEach(l => l.style.display = "none");
+      // mostra quella cliccata
+      document.getElementById(id).style.display = "block";
     }
   </script>
 </body>
